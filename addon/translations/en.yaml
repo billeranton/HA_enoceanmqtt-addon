@@ -46,3 +46,6 @@ configuration:
         name: Client ID
       keepalive:
         name: Keepalive timer
+  sender_address_teach_in:
+        name: Support custom sender address teach-in
+        description: If set in device configuration use custom sender address for UTE teach-in instead of transciever base address.

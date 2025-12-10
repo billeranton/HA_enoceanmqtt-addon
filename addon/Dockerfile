@@ -4,6 +4,9 @@ FROM $BUILD_FROM
 # Create Working Directory
 WORKDIR /app
 
+# Copy local projects
+COPY HA_enoceanmqtt /app/HA_enoceanmqtt
+
 # Install enoceanmqtt and requirements
 COPY requirements.txt .
 RUN apk add --no-cache python3 py3-pip git && \
@@ -14,10 +17,7 @@ RUN apk add --no-cache python3 py3-pip git && \
     pip3 install git+https://github.com/ChristopheHD/enocean.git  && \
     git clone -b master --single-branch --depth 1 https://github.com/embyt/enocean-mqtt.git && \
     cd enocean-mqtt && pip install -e . && cd .. && \
-    echo "Installing from repository head" && \
-    git clone -b develop --single-branch --depth 1 https://github.com/ChristopheHD/HA_enoceanmqtt.git ; \
-    cp -rf ./HA_enoceanmqtt/enoceanmqtt enocean-mqtt && \
-    rm -rf ./HA_enoceanmqtt
+    cp -rf /app/HA_enoceanmqtt/enoceanmqtt/. /app/enocean-mqtt/enoceanmqtt/
 
 # Copy data for add-on
 COPY run.sh .

@@ -2,14 +2,14 @@
 name: "EnOcean MQTT"
 description: "EnOcean to MQTT bridge"
 url: "https://github.com/ChristopheHD/HA_enoceanmqtt-addon"
-version: "1.0.1"
+version: "1.0.7"
 slug: "ha_enoceanmqtt_aseracorp"
 homeassistant: "2024.2.0"
 init: false
 uart: true
 hassio_api: true
 homeassistant_api: true
-image: "ghcr.io/christophehd/{arch}-ha_enoceanmqtt-addon"
+#image: "ghcr.io/christophehd/{arch}-ha_enoceanmqtt-addon"
 services:
   - "mqtt:need"
 map:
@@ -37,6 +37,7 @@ options:
     prefix: "enoceanmqtt"
     client_id: "enocean_gateway"
     keepalive: 60
+  sender_address_teach_in: false
 schema:
   device_file: "str"
   enocean_port: "device(subsystem=tty)?"
@@ -57,3 +58,4 @@ schema:
     prefix: "str"
     client_id: "str"
     keepalive: "int"
+  sender_address_teach_in: "bool?"
